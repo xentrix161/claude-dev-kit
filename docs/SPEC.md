@@ -322,7 +322,9 @@ none ⇒ `príkazy: žiadny nový ani zmenený`),
 returns exit code, merges stderr into stdout; runtime `host` ⇒ host even when `container` is set; `limit` in
 seconds, empty or `0` = none: the command runs in the background with a watchdog subshell (stdio `/dev/null`, no
 `timeout` on the host) that after `limit` s sends TERM to the process tree (`ps -A -o pid= -o ppid=`; without `ps`
-only the job itself) and after 2 more s KILL to the survivors; then returns 124 with `DK_EXEC_TIMEOUT=1`. In the
+only the job itself) and after 2 more s KILL to the survivors; then returns 124 with `DK_EXEC_TIMEOUT=1`. A command
+that ends earlier stops the watchdog with KILL, never TERM: a subshell signalled before bash finishes the fork still
+runs the inherited EXIT trap, which would delete the caller's `DK_TMP`. In the
 container the command runs as `sh -c 'timeout 1 true 2>/dev/null && exec timeout "$0" sh -c "$1"; exec sh -c
 "$1"' <limit> <cmd>` and the host watchdog waits `limit` + 5 s; exit 124 after at least `limit` s counts as over the
 limit. Known limitation: a container without a working `timeout` (coreutils, busybox ≥ 1.30) gets the command without

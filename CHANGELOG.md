@@ -7,6 +7,7 @@
 
 - Nový skill `standards-pilot` (`/dev:standards-pilot`): ako viesť pilot pluginu štandardov `standards@maurit` na ďalšom Symfony alebo Nette projekte — príprava worktree s vlastným compose projektom, pracovné súbory mimo gitu, poradie fáz a commitov, PHPStan level 6 bez baseline cez skupiny opráv s overením a adversariálnym review, golden master, CI, dokumentácia, prevzateľné rozhodnutia, pasce, feedback pre autora pluginu. Rozhodnutia idú cez `AskUserQuestion` s odporúčaním.
 - Šablóny skillu: `TODO-standards.md`, `agent-prompts.md`, `nette.md` a golden master harness `golden/` (snímka odpovedí cez KernelBrowser, formulárové toky so stavom DB, návrat testovacej DB do baseline, `diff.py`, `run_imports.py` s tokenmi cez `docker exec -e` bez výpisu).
+- Oprava: `check.sh` pod záťažou občas ohlásil padajúci krok ako ✓ a Stop kontrola potom neblokovala alebo stratila pripomienku `[partial]`. Rýchly krok ukončil watchdog ešte pred dokončením jeho fork-u; TERM v tej chvíli spustil zdedenú EXIT trap, tá zmazala dočasný adresár bežiacej kontroly a ďalšie kroky sa nespustili. Watchdog sa teraz ukončuje KILL-om.
 
 ## 0.5.1 — 2026-11-07
 

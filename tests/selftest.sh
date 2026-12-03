@@ -1987,6 +1987,29 @@ t_data_dir_mode() {
   on_edit app/Foo.php
   [ "$(ls -ld "$DATA" | cut -c1-10)" = drwx------ ] || fail "existujúci DEVKIT_DATA: $(ls -ld "$DATA")"
 }
+# Krok skončený pred limitom: dk_exec ukončí watchdog KILL-om. TERM v jeho okne po fork-e (pod záťažou) spustí
+# zdedenú EXIT trap, tá zmaže DK_TMP bežiacej kontroly a ďalšie kroky sa nespustia, no rátajú sa ako ✓.
+t_exec_watchdog_kill() {
+  new_case
+  local out
+  out=$(bash -c '
+    . "$1" >/dev/null 2>&1 || { echo "lib.sh sa nedá načítať"; exit 1; }
+    DK_PROJECT=$2
+    dk_tmpdir
+    kill() { printf "%s\n" "$*" >> "$DK_TMP/kill.log"; builtin kill "$@"; }
+    n=0
+    while [ "$n" -lt 20 ]; do
+      n=$((n + 1))
+      dk_exec true host 300 >/dev/null
+      [ -d "$DK_TMP" ] || { echo "DK_TMP zmizol po dk_exec (pokus $n)"; exit 1; }
+    done
+    bad=$(grep -v "^-0 " "$DK_TMP/kill.log" | grep -Ev "^-KILL [0-9]+$" | head -n 3 | tr "\n" " ")
+    [ -z "$bad" ] || { echo "watchdog nie KILL-om: $bad"; exit 1; }
+    k=$(grep -c "^-KILL " "$DK_TMP/kill.log")
+    [ "$k" = 20 ] || echo "KILL watchdogu ${k}× z 20"
+  ' _ "$S/lib.sh" "$REPO" 2>&1)
+  [ -z "$out" ] || fail "$out"
+}
 
 # ---------------------------------------------------------------- stop-check: pripomienky
 
@@ -4168,6 +4191,7 @@ t "on-edit: tajomstvo v súbore ignorovanom gitom → ticho" t_edit_secret_ignor
 t "pre-edit: zámok testu pri ./, .., // a inej veľkosti písmen" t_pre_edit_lock_path_variants
 t "pre-edit: commitnutá migrácia s inou veľkosťou písmen → ask (case-insensitive FS)" t_pre_edit_migration_case
 t "lib.sh: dátový adresár s právami 700" t_data_dir_mode
+t "lib.sh dk_exec: krok pred limitom ukončí watchdog KILL-om (TERM po fork-e spustí zdedenú EXIT trap a zmaže DK_TMP), DK_TMP ostane" t_exec_watchdog_kill
 t "stop-check: pair v novej session, skratka nezmeneného hashu v rámci session (D8)" t_stop_pairs_after_pass_shortcut
 t "stop-check: pair nad nekódovým súborom session" t_stop_pairs_non_code_only
 t "stop-check: zmazaná test metóda → pripomienka raz" t_stop_removed_test_method

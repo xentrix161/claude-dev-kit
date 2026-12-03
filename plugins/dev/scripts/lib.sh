@@ -479,7 +479,8 @@ dk_exec() {
         { wait "$w"; } 2>/dev/null
         DK_EXEC_TIMEOUT=1
     else
-        { kill "$w"; wait "$w"; } 2>/dev/null
+        # KILL, nie TERM: watchdog zabitý pred dokončením fork-u ešte spustí zdedenú EXIT trap (rm DK_TMP).
+        { kill -KILL "$w"; wait "$w"; } 2>/dev/null
         [ -z "$ct" ] || [ "$rc" != 124 ] || [ $(( $(dk_ms) - t0 )) -lt $((lim * 1000)) ] || DK_EXEC_TIMEOUT=1
     fi
     rm -f "$mark"
