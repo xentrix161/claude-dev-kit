@@ -3,6 +3,11 @@
 - Formát: `## <verzia> — <dátum>`, najnovšie hore; verzia = `version` v `plugins/dev/.claude-plugin/plugin.json`.
 - Posun pinu ECC (P3) zapíš ako odrážku: kusy + nový commit.
 
+## 0.6.0 — nevydané
+
+- Nový skill `standards-pilot` (`/dev:standards-pilot`): ako viesť pilot pluginu štandardov `standards@maurit` na ďalšom Symfony alebo Nette projekte — príprava worktree s vlastným compose projektom, pracovné súbory mimo gitu, poradie fáz a commitov, PHPStan level 6 bez baseline cez skupiny opráv s overením a adversariálnym review, golden master, CI, dokumentácia, prevzateľné rozhodnutia, pasce, feedback pre autora pluginu. Rozhodnutia idú cez `AskUserQuestion` s odporúčaním.
+- Šablóny skillu: `TODO-standards.md`, `agent-prompts.md`, `nette.md` a golden master harness `golden/` (snímka odpovedí cez KernelBrowser, formulárové toky so stavom DB, návrat testovacej DB do baseline, `diff.py`, `run_imports.py` s tokenmi cez `docker exec -e` bez výpisu).
+
 ## 0.5.1 — 2026-11-07
 
 - Commit gate zachytí aj commit, ktorý parser príkazu v štruktúre nevidí: `git` z premennej, `$(…)` či v úvodzovkách (`G=/usr/bin/git; $G commit`, `${G} -C . commit`, `'git' commit`), `git commit` v reťazci za `sh|bash|zsh|dash|ksh|su -c` (aj `sudo sh -c`, `xargs sh -c`) a za `eval`, a `git` ako argument iného príkazu (`xargs git commit`, `sudo git commit`). Taký commit — rovnako ako commit v tele funkcie a príkaz, ktorý sa nedá rozložiť — gate zamietne vždy, keď repo má config a zapnutý `commitGate`, aj keď obsah prešiel `/dev:check`: súbory commitu sa z textu nedajú určiť. Claude dostane riadok `[dev-kit] príkaz s commitom sa nedal rozložiť (commit v reťazci bash -c) — spusti git commit samostatným príkazom`, pri premennej či `'git'` `… (commit cez premennú $G) — napíš git doslovne a spusti commit samostatným príkazom`. `git commit` v texte správy, v `echo "…"` či v `grep '…'` skrytý commit nie je; text v úvodzovkách iného programu (`node -e '…&& git commit…'`) gate ako doteraz len skontroluje a zamietne pri náleze.

@@ -72,6 +72,8 @@ Review — ktorý príkaz kedy:
 
 Referenčné skilly (MySQL, E2E, prístupnosť, Python, dopad zmeny, TLDR do tasku) a read-only agenti (tiché zlyhania, pokrytie testami, výkon, prístupnosť) sa načítajú samy, keď sa hodia. Skilly na dizajn systém, API, SEO a štýl legacy kódu skopíruje `/dev:project-init` do projektu len na požiadanie.
 
+Pilot štandardov `standards@maurit` na ďalšom Symfony alebo Nette projekte vedie skill `standards-pilot` (`/dev:standards-pilot`): príprava worktree a DB, pracovné súbory mimo gitu, poradie fáz, PHPStan bez baseline s golden masterom, CI a pasce. Šablóny TODO, golden master harnessu a promptov agentov sú v `plugins/dev/skills/standards-pilot/templates/`.
+
 ## Keď hook otravuje
 
 - `/dev:stats` ukáže najhlučnejšie pravidlá.

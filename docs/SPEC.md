@@ -926,6 +926,7 @@ the `claude plugin details` estimate depends on login and model, so the budget i
 | `ecc-python-patterns` | `skills/python-patterns` | `**/*.py` | F7 |
 | `ecc-python-testing` | `skills/python-testing` | `tests/**/*.py`, `**/test_*.py`, `**/*_test.py` | F7, pytest |
 | `task-tldr` | the user's original skill `task-tldr`, example rewritten to a generic domain (e-shop) | — | user's own skill; its 399-char description is accepted; the installer moves the original to a backup |
+| `standards-pilot` | the user's playbook from the first pilot of the standards plugin (`standards@maurit`) | — | how to run the pilot on the next Symfony/Nette project (preparation, files outside git, phase order, PHPStan baseline → 0 with golden master, CI, pitfalls); decisions via `AskUserQuestion` with `Diskutovať`/`Nechať v TODO`; templates in `skills/standards-pilot/templates/` (TODO, agent prompts, Nette, `golden/` harness) are copied by the agent to the project's `var/standards-review/`, never by `project-init` |
 Adaptation rules for every `ecc-*` piece: dir AND frontmatter `name` = `ecc-<original>`; keep the
 original description meaning; translate body to Slovak and trim (output stručne, ale úplne (§0), no "80 % coverage" mandates, no
 conventional-commit rules, no npm/Node assumptions, `docker exec` instead), keep the best checklists; add
