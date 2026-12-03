@@ -3,7 +3,7 @@
 - Formát: `## <verzia> — <dátum>`, najnovšie hore; verzia = `version` v `plugins/dev/.claude-plugin/plugin.json`.
 - Posun pinu ECC (P3) zapíš ako odrážku: kusy + nový commit.
 
-## 0.6.0 — nevydané
+## 0.6.0 — 2026-12-03
 
 - Nový skill `standards-pilot` (`/dev:standards-pilot`): ako viesť pilot pluginu štandardov `standards@maurit` na ďalšom Symfony alebo Nette projekte — príprava worktree s vlastným compose projektom, pracovné súbory mimo gitu, poradie fáz a commitov, PHPStan level 6 bez baseline cez skupiny opráv s overením a adversariálnym review, golden master, CI, dokumentácia, prevzateľné rozhodnutia, pasce, feedback pre autora pluginu. Rozhodnutia idú cez `AskUserQuestion` s odporúčaním.
 - Šablóny skillu: `TODO-standards.md`, `agent-prompts.md`, `nette.md` a golden master harness `golden/` (snímka odpovedí cez KernelBrowser, formulárové toky so stavom DB, návrat testovacej DB do baseline, `diff.py`, `run_imports.py` s tokenmi cez `docker exec -e` bez výpisu).
